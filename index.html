@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV Interaktif — Raka Pratama | Creative Fullstack Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="cursor-enabled">
+  <!-- LIVING BACKGROUND LAYERS -->
+  <div class="living-bg" aria-hidden="true">
+    <div class="aurora-orb orb-1"></div>
+    <div class="aurora-orb orb-2"></div>
+    <div class="aurora-orb orb-3"></div>
+    <div class="grid-overlay"></div>
+    <div class="cursor-spotlight" id="cursorSpotlight"></div>
+    <canvas id="bgCanvas"></canvas>
+    <div class="noise-overlay"></div>
+  </div>
+
+  <!-- FLOATING AMBIENT ORNAMENTS -->
+  <div class="ambient-ornaments" aria-hidden="true">
+    <svg class="ornament-ring ornament-parallax" data-speed="0.03" viewBox="0 0 200 200">
+      <circle cx="100" cy="100" r="88" fill="none" stroke="url(#gradCyan)" stroke-width="0.7" stroke-dasharray="6 8" />
+      <circle cx="100" cy="100" r="64" fill="none" stroke="url(#gradViolet)" stroke-width="0.5" stroke-dasharray="2 6" />
+      <defs>
+        <linearGradient id="gradCyan" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.5" />
+          <stop offset="100%" stop-color="#a855f7" stop-opacity="0.1" />
+        </linearGradient>
+        <linearGradient id="gradViolet" x1="1" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.4" />
+          <stop offset="100%" stop-color="#f472b6" stop-opacity="0.1" />
+        </linearGradient>
+      </defs>
+    </svg>
+
+    <div class="ornament-cross cross-1 ornament-parallax" data-speed="-0.04">✦</div>
+    <div class="ornament-cross cross-2 ornament-parallax" data-speed="0.05">✧</div>
+    <div class="ornament-cross cross-3 ornament-parallax" data-speed="-0.03">◈</div>
+    <div class="ornament-cross cross-4 ornament-parallax" data-speed="0.04">⊹</div>
+    <div class="ornament-coord">LAT -6.2088° // LON 106.8456°</div>
+  </div>
+
+  <!-- CUSTOM MORPHING AIRPLANE CURSOR -->
+  <div id="cursorDot" class="cursor-plane" aria-hidden="true">
+    <svg viewBox="0 0 32 32" class="plane-svg" fill="none">
+      <path class="plane-body" d="M16 2L20.2 12.6L29.5 17.5L29.5 20.5L19.8 18.4L18.6 25.5L22.5 28.2V30L16 28.4L9.5 30V28.2L13.4 25.5L12.2 18.4L2.5 20.5V17.5L11.8 12.6L16 2Z" fill="currentColor"/>
+      <path class="plane-cockpit" d="M16 5.2L17.6 11.2H14.4L16 5.2Z" fill="#050814" opacity="0.55"/>
+    </svg>
+    <span class="plane-thruster"></span>
+  </div>
+  <div id="cursorRing" class="cursor-ring" aria-hidden="true">
+    <span id="cursorLabel" class="cursor-label"></span>
+  </div>
+
+  <!-- NAVIGATION -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#hero" class="brand" data-cursor="spark" data-cursor-text="HOME">
+        <span class="brand-glyph">✦</span>
+        <span class="brand-name" id="navBrandName">RAKA.DEV</span>
+        <span class="brand-tag">CV // 2026</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigasi Utama">
+        <a href="#tentang" data-cursor="pointer">Tentang</a>
+        <a href="#pengalaman" data-cursor="slide" data-cursor-text="SLIDE">Pengalaman</a>
+        <a href="#keahlian" data-cursor="pointer">Keahlian</a>
+        <a href="#proyek" data-cursor="pointer">Proyek</a>
+        <a href="#pendidikan" data-cursor="pointer">Pendidikan</a>
+        <a href="#kontak" data-cursor="pointer">Kontak</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="btnCursorStyle" class="btn-icon" type="button" title="Ubah Gaya Kursor" data-cursor="spark" data-cursor-text="GAYA">
+          <span class="dot-indicator"></span>
+          <span id="cursorModeName">Aura</span>
+        </button>
+        <button id="btnOpenEditor" class="btn-ghost" type="button" data-cursor="pointer">
+          ✎ Edit CV
+        </button>
+        <button id="btnPrintCv" class="btn-primary-sm" type="button" data-cursor="pointer">
+          Cetak PDF
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section id="hero" class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="status-pill reveal" data-cursor="spark" data-cursor-text="AKTIF">
+            <span class="pulse-dot"></span>
+            <span id="heroAvailability">Tersedia untuk Kolaborasi &amp; Peran Senior</span>
+          </div>
+
+          <h1 class="hero-title reveal" data-cursor="text">
+            Halo, Saya <span class="gradient-text" id="heroName">Raka Pratama</span>
+          </h1>
+          <p class="hero-role reveal" id="heroRole" data-cursor="text">
+            Senior Fullstack &amp; Creative UI Engineer
+          </p>
+          <p class="hero-summary reveal" id="heroSummary" data-cursor="text"></p>
+
+          <div class="hero-cta reveal">
+            <button id="btnLatestSlideHero" class="btn-primary magnetic" type="button" data-cursor="slide" data-cursor-text="BUKA SLIDE">
+              <span>Lihat Slide Pengalaman Terbaru</span>
+              <span class="btn-arrow">↗</span>
+            </button>
+            <a href="#proyek" class="btn-secondary magnetic" data-cursor="pointer">
+              Eksplorasi Karya
+            </a>
+          </div>
+
+          <div class="hero-stats reveal" id="heroStats"></div>
+        </div>
+
+        <!-- ORNAMENTAL PROFILE CARD -->
+        <div class="hero-visual reveal">
+          <div class="ornamental-frame" data-cursor="view" data-cursor-text="PROFIL">
+            <!-- Corner Brackets -->
+            <span class="corner tl"></span>
+            <span class="corner tr"></span>
+            <span class="corner bl"></span>
+            <span class="corner br"></span>
+
+            <!-- Rotating Stamp Ornament -->
+            <div class="stamp-badge" aria-hidden="true">
+              <svg viewBox="0 0 120 120" class="spin-slow">
+                <defs>
+                  <path id="circlePath" d="M 60, 60 m -44, 0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0" />
+                </defs>
+                <text fill="currentColor" font-size="10.2" font-family="JetBrains Mono" letter-spacing="2.4">
+                  <textPath href="#circlePath">CURRICULUM VITAE • INTERACTIVE • 2026 •</textPath>
+                </text>
+              </svg>
+              <span class="stamp-center">✦</span>
+            </div>
+
+            <div class="avatar-box">
+              <div class="avatar-glow"></div>
+              <div class="avatar-monogram" id="avatarMonogram">RP</div>
+              <div class="avatar-orbit"></div>
+            </div>
+
+            <div class="card-meta">
+              <div class="meta-row">
+                <span class="meta-label">LOKASI</span>
+                <span class="meta-value" id="heroLocation">Jakarta, Indonesia</span>
+              </div>
+              <div class="meta-row">
+                <span class="meta-label">FOKUS UTAMA</span>
+                <span class="meta-value" id="heroFocus">Web Architecture &amp; Motion UI</span>
+              </div>
+              <div class="meta-row">
+                <span class="meta-label">STATUS</span>
+                <span class="meta-value accent-emerald" id="heroStatusBadge">Open to Work</span>
+              </div>
+            </div>
+
+            <div class="decorative-barcode" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              <small>ID // CV-2026-IND</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="tentang" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">01 // PROFIL PRIBADI</span>
+          <h2 class="section-title" data-cursor="text">Tentang Saya</h2>
+          <div class="title-ornament"><span></span><i>✦</i><span></span></div>
+        </div>
+
+        <div class="about-grid">
+          <div class="glass-card ornamental-card reveal" data-cursor="text">
+            <span class="corner tl"></span><span class="corner br"></span>
+            <h3>Filosofi Kerja &amp; Pendekatan</h3>
+            <p id="aboutBio1"></p>
+            <p id="aboutBio2"></p>
+            <div class="about-highlights" id="aboutHighlights"></div>
+          </div>
+
+          <div class="glass-card ornamental-card reveal" data-cursor="pointer">
+            <span class="corner tr"></span><span class="corner bl"></span>
+            <h3>Informasi &amp; Bahasa</h3>
+            <ul class="info-list" id="personalInfoList"></ul>
+            <div class="language-block">
+              <h4>Kemampuan Bahasa</h4>
+              <div class="lang-pills" id="languagePills"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORK EXPERIENCE SECTION -->
+    <section id="pengalaman" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">02 // PERJALANAN KARIER</span>
+          <div class="section-title-row">
+            <div>
+              <h2 class="section-title" data-cursor="text">Pengalaman Kerja</h2>
+              <p class="section-subtitle">Klik kartu pengalaman mana saja untuk membuka <strong>Slide Terbaru</strong>, detail pencapaian, dan galeri proyek tiap peran.</p>
+            </div>
+            <button id="btnOpenLatestExp" class="btn-primary magnetic" type="button" data-cursor="slide" data-cursor-text="TERBARU ↗">
+              ✦ Buka Slide Terbaru
+            </button>
+          </div>
+          <div class="title-ornament"><span></span><i>◈</i><span></span></div>
+        </div>
+
+        <div class="experience-timeline" id="experienceTimeline"></div>
+      </div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section id="keahlian" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">03 // KOMPETENSI &amp; STACK</span>
+          <h2 class="section-title" data-cursor="text">Keahlian Teknis &amp; Kreatif</h2>
+          <div class="title-ornament"><span></span><i>✦</i><span></span></div>
+        </div>
+
+        <div class="skills-layout" id="skillsContainer"></div>
+      </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section id="proyek" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">04 // KARYA PILIHAN</span>
+          <div class="section-title-row">
+            <h2 class="section-title" data-cursor="text">Proyek Unggulan</h2>
+            <div class="filter-pills" id="projectFilters"></div>
+          </div>
+          <div class="title-ornament"><span></span><i>✧</i><span></span></div>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid"></div>
+      </div>
+    </section>
+
+    <!-- EDUCATION & CERTIFICATIONS -->
+    <section id="pendidikan" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">05 // AKADEMIK &amp; SERTIFIKASI</span>
+          <h2 class="section-title" data-cursor="text">Pendidikan &amp; Penghargaan</h2>
+          <div class="title-ornament"><span></span><i>✦</i><span></span></div>
+        </div>
+
+        <div class="edu-cert-grid">
+          <div class="edu-column" id="educationList"></div>
+          <div class="cert-column" id="certificationList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="kontak" class="section">
+      <div class="container">
+        <div class="contact-box glass-card ornamental-card reveal">
+          <span class="corner tl"></span><span class="corner tr"></span>
+          <span class="corner bl"></span><span class="corner br"></span>
+
+          <div class="contact-info">
+            <span class="section-kicker">06 // MARI BERKOLABORASI</span>
+            <h2 class="section-title" data-cursor="text">Hubungi Saya</h2>
+            <p>Tertarik membangun produk digital yang hidup, cepat, dan berkarakter? Kirim pesan atau hubungi langsung melalui kanal di bawah ini.</p>
+
+            <div class="contact-channels" id="contactChannels"></div>
+          </div>
+
+          <form id="contactForm" class="contact-form">
+            <div class="form-group">
+              <label for="senderName">Nama Anda</label>
+              <input id="senderName" type="text" placeholder="Contoh: Budi Santoso" required data-cursor="text" />
+            </div>
+            <div class="form-group">
+              <label for="senderEmail">Email</label>
+              <input id="senderEmail" type="email" placeholder="budi@perusahaan.com" required data-cursor="text" />
+            </div>
+            <div class="form-group">
+              <label for="senderMessage">Pesan / Peluang Kerja</label>
+              <textarea id="senderMessage" rows="4" placeholder="Ceritakan proyek atau posisi yang Anda tawarkan..." required data-cursor="text"></textarea>
+            </div>
+            <button class="btn-primary magnetic full-width" type="submit" data-cursor="pointer">
+              Kirim Pesan ✦
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© <span id="footerYear">2026</span> <strong id="footerName">Raka Pratama</strong> — Dibangun dengan HTML5 Canvas, CSS Glassmorphism &amp; Morphing Cursor.</p>
+      <a href="#hero" class="back-top" data-cursor="spark" data-cursor-text="ATAS ↑">Kembali ke Atas ↑</a>
+    </div>
+  </footer>
+
+  <!-- EXPERIENCE INTERACTIVE SLIDE DRAWER / MODAL -->
+  <div id="expSlideOverlay" class="slide-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="slideModalTitle">
+    <div class="slide-backdrop" id="slideBackdrop"></div>
+    <div class="slide-panel">
+      <span class="corner tl"></span><span class="corner tr"></span>
+      <span class="corner bl"></span><span class="corner br"></span>
+
+      <div class="slide-topbar">
+        <div class="slide-tabs" id="slideCompanyTabs"></div>
+        <div class="slide-topbar-actions">
+          <button id="btnJumpLatest" class="btn-latest-pill" type="button" data-cursor="spark" data-cursor-text="TERBARU">
+            ✦ Slide Terbaru
+          </button>
+          <button id="btnCloseSlide" class="btn-close-slide" type="button" aria-label="Tutup slide" data-cursor="pointer">✕</button>
+        </div>
+      </div>
+
+      <!-- Main Experience Slide Body -->
+      <div class="slide-viewport" id="slideViewport">
+        <div class="slide-header-block">
+          <div class="slide-badges">
+            <span class="badge-period" id="slidePeriod"></span>
+            <span class="badge-latest" id="slideLatestBadge">✦ TERBARU</span>
+            <span class="badge-type" id="slideWorkType"></span>
+          </div>
+          <h2 id="slideModalTitle" data-cursor="text"></h2>
+          <p class="slide-company-line" id="slideCompanyLine"></p>
+        </div>
+
+        <!-- Sub-slide Carousel (Latest Highlights Inside the Clicked Experience) -->
+        <div class="subslide-showcase">
+          <div class="subslide-header">
+            <span class="subslide-kicker">✦ SLIDE HIGHLIGHT &amp; PENCAPAIAN TERBARU</span>
+            <div class="subslide-controls">
+              <button id="btnSubPrev" class="sub-nav-btn" type="button" aria-label="Sub-slide sebelumnya" data-cursor="pointer">←</button>
+              <span id="subSlideCounter" class="sub-counter">1 / 3</span>
+              <button id="btnSubNext" class="sub-nav-btn" type="button" aria-label="Sub-slide berikutnya" data-cursor="pointer">→</button>
+            </div>
+          </div>
+
+          <div class="subslide-track-wrapper" id="subSlideWrapper">
+            <div class="subslide-card" id="subSlideCard"></div>
+          </div>
+
+          <div class="subslide-dots" id="subSlideDots"></div>
+        </div>
+
+        <div class="slide-details-grid">
+          <div class="slide-detail-box">
+            <h4>Tanggung Jawab &amp; Dampak</h4>
+            <ul id="slideAchievements"></ul>
+          </div>
+          <div class="slide-detail-box">
+            <h4>Teknologi &amp; Metodologi</h4>
+            <div class="tech-tags" id="slideTechTags"></div>
+            <div class="slide-metrics" id="slideMetrics"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Navigation Between Experiences -->
+      <div class="slide-footer">
+        <button id="btnExpPrev" class="btn-ghost" type="button" data-cursor="slide" data-cursor-text="PREV ←">
+          ← Pengalaman Lebih Baru
+        </button>
+        <div class="exp-dots" id="expSlideDots"></div>
+        <button id="btnExpNext" class="btn-ghost" type="button" data-cursor="slide" data-cursor-text="NEXT →">
+          Pengalaman Sebelumnya →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUICK PROFILE CUSTOMIZER MODAL -->
+  <div id="editorModal" class="editor-overlay" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="slide-backdrop" id="editorBackdrop"></div>
+    <div class="editor-panel glass-card">
+      <div class="editor-header">
+        <div>
+          <span class="section-kicker">KUSTOMISASI LANGSUNG</span>
+          <h3>Edit Data CV Pribadi</h3>
+        </div>
+        <button id="btnCloseEditor" class="btn-close-slide" type="button" data-cursor="pointer">✕</button>
+      </div>
+      <form id="editorForm" class="editor-form">
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="editName">Nama Lengkap</label>
+            <input id="editName" type="text" required data-cursor="text" />
+          </div>
+          <div class="form-group">
+            <label for="editBrand">Inisial / Brand Nav</label>
+            <input id="editBrand" type="text" required data-cursor="text" />
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="editRole">Jabatan / Role</label>
+            <input id="editRole" type="text" required data-cursor="text" />
+          </div>
+          <div class="form-group">
+            <label for="editLocation">Lokasi</label>
+            <input id="editLocation" type="text" required data-cursor="text" />
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="editEmail">Email Kontak</label>
+            <input id="editEmail" type="email" required data-cursor="text" />
+          </div>
+          <div class="form-group">
+            <label for="editStatus">Status Ketersediaan</label>
+            <input id="editStatus" type="text" required data-cursor="text" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="editSummary">Ringkasan Profil</label>
+          <textarea id="editSummary" rows="3" required data-cursor="text"></textarea>
+        </div>
+        <div class="editor-actions">
+          <button id="btnResetCv" class="btn-ghost" type="button" data-cursor="pointer">Reset Default</button>
+          <button class="btn-primary" type="submit" data-cursor="pointer">Simpan Perubahan ✦</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/cv-data.js"></script>
+  <script src="js/background.js"></script>
+  <script src="js/cursor.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
